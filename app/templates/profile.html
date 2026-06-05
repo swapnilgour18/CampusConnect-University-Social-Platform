@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - CampusConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Profile Header -->
+    <div class="card shadow-sm mb-4 profile-header">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <div class="avatar-xl">
+                        <i class="bi bi-person-circle text-primary"></i>
+                    </div>
+                </div>
+                <div class="col">
+                    <h2 class="mb-1 fw-bold" id="profileUsername">Loading...</h2>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-building me-1"></i>
+                        <span id="profileUniversity"></span>
+                        <span class="badge bg-primary ms-2" id="profileRole"></span>
+                    </p>
+                    <p class="mb-3" id="profileBio"></p>
+                    <div class="d-flex gap-4 mb-3">
+                        <div>
+                            <strong id="profileBlogsCount">0</strong>
+                            <span class="text-muted">Posts</span>
+                        </div>
+                        <div>
+                            <strong id="profileFollowersCount">0</strong>
+                            <span class="text-muted">Followers</span>
+                        </div>
+                        <div>
+                            <strong id="profileFollowingCount">0</strong>
+                            <span class="text-muted">Following</span>
+                        </div>
+                    </div>
+                    <div id="profileActions">
+                        <!-- Follow button or Edit profile button will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Tabs -->
+    <ul class="nav nav-pills mb-4" id="profileTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="posts-tab" data-bs-toggle="tab" data-bs-target="#posts" 
+                    type="button" role="tab">
+                <i class="bi bi-grid-3x3"></i> Posts
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="profileTabContent">
+        <div class="tab-pane fade show active" id="posts" role="tabpanel">
+            <!-- Loading Spinner -->
+            <div id="profileLoadingSpinner" class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+
+            <!-- User's Blog Posts -->
+            <div id="userBlogFeed" class="row g-4">
+                <!-- Blog cards will be inserted here -->
+            </div>
+
+            <!-- No Posts Message -->
+            <div id="noUserPostsMessage" class="card shadow-sm d-none">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <h5 class="mt-3 text-muted">No posts yet</h5>
+                    <p class="text-muted">This user hasn't shared anything yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blog Detail Modal (reused from index) -->
+<div class="modal fade" id="blogModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="blogModalBody">
+                <!-- Content loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Post Modal -->
+<div class="modal fade" id="editPostModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-pencil"></i> Edit Post
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editPostForm">
+                    <input type="hidden" id="editPostId">
+                    <div class="mb-3">
+                        <label for="editPostTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="editPostTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPostContent" class="form-label">Content</label>
+                        <textarea class="form-control" id="editPostContent" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPostSection" class="form-label">Section</label>
+                        <select class="form-select" id="editPostSection" required>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="club">Club</option>
+                            <option value="global">Global</option>
+                        </select>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/profile.js"></script>
+{% endblock %}

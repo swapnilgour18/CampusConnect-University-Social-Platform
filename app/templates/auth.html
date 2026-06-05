@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Login - CampusConnect{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100 py-5">
+            <div class="col-md-10 col-lg-8">
+                <div class="card shadow-lg border-0 overflow-hidden">
+                    <div class="row g-0">
+                        <!-- Left Side - Branding -->
+                        <div class="col-md-5 bg-primary text-white d-flex flex-column justify-content-center p-5" style="background-color: #0C2B4E !important;">
+                            <div class="text-center">
+                                <i class="bi bi-mortarboard-fill display-1"></i>
+                                <h2 class="mt-4 mb-3 fw-bold auth-brand-title">CampusConnect</h2>
+                                <p class="lead">Connect with your university community</p>
+                                <div class="mt-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-check-circle-fill me-3 fs-4"></i>
+                                        <span>Share ideas and stories</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-check-circle-fill me-3 fs-4"></i>
+                                        <span>Follow students & faculty</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-check-circle-fill me-3 fs-4"></i>
+                                        <span>Join campus clubs</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Forms -->
+                        <div class="col-md-7 p-5">
+                            <!-- Login Form -->
+                            <div id="loginFormContainer">
+                                <h3 class="mb-4 fw-bold">Welcome Back</h3>
+                                <form id="loginForm">
+                                    <div class="mb-3">
+                                        <label for="loginUsername" class="form-label">Username</label>
+                                        <input type="text" class="form-control" id="loginUsername" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="loginPassword" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="loginPassword" required>
+                                    </div>
+                                    <div id="loginError" class="alert alert-danger d-none"></div>
+                                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                                        <i class="bi bi-box-arrow-in-right"></i> Login
+                                    </button>
+                                    <p class="text-center mb-0">
+                                        Don't have an account? 
+                                        <a href="#" id="showSignup" class="text-primary fw-bold">Sign up</a>
+                                    </p>
+                                </form>
+                            </div>
+
+                            <!-- Signup Form -->
+                            <div id="signupFormContainer" class="d-none">
+                                <h3 class="mb-4 fw-bold">Create Account</h3>
+                                <form id="signupForm">
+                                    <div class="mb-3">
+                                        <label for="signupUsername" class="form-label">Username</label>
+                                        <input type="text" class="form-control" id="signupUsername" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signupEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="signupEmail" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signupPassword" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="signupPassword" required minlength="8">
+                                        <div class="password-rules mt-2">
+                                            <div class="password-rule" id="rule-length">
+                                                <i class="bi bi-x-circle text-danger"></i>
+                                                <span>At least 8 characters</span>
+                                            </div>
+                                            <div class="password-rule" id="rule-uppercase">
+                                                <i class="bi bi-x-circle text-danger"></i>
+                                                <span>One uppercase letter</span>
+                                            </div>
+                                            <div class="password-rule" id="rule-lowercase">
+                                                <i class="bi bi-x-circle text-danger"></i>
+                                                <span>One lowercase letter</span>
+                                            </div>
+                                            <div class="password-rule" id="rule-number">
+                                                <i class="bi bi-x-circle text-danger"></i>
+                                                <span>One number</span>
+                                            </div>
+                                            <div class="password-rule" id="rule-special">
+                                                <i class="bi bi-x-circle text-danger"></i>
+                                                <span>One special character (!@#$%^&*...)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signupRole" class="form-label">I am a...</label>
+                                        <select class="form-select" id="signupRole" required>
+                                            <option value="">Select role</option>
+                                            <option value="student">Student</option>
+                                            <option value="faculty">Faculty</option>
+                                            <option value="club">Club</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signupUniversity" class="form-label">University</label>
+                                        <input type="text" class="form-control" id="signupUniversity" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signupBio" class="form-label">Bio (optional)</label>
+                                        <textarea class="form-control" id="signupBio" rows="2"></textarea>
+                                    </div>
+                                    <div id="signupError" class="alert alert-danger d-none"></div>
+                                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                                        <i class="bi bi-person-plus"></i> Create Account
+                                    </button>
+                                    <p class="text-center mb-0">
+                                        Already have an account? 
+                                        <a href="#" id="showLogin" class="text-primary fw-bold">Login</a>
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/auth.js"></script>
+{% endblock %}

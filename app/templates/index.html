@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Home - CampusConnect{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-2 col-md-3 mb-4">
+            <div class="sticky-top">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold mb-3">
+                            <i class="bi bi-funnel"></i> Filters
+                        </h6>
+                        <div class="list-group list-group-flush">
+                            <button class="list-group-item list-group-item-action filter-btn active" data-section="all">
+                                <i class="bi bi-grid-fill"></i> All Posts
+                            </button>
+                            <button class="list-group-item list-group-item-action filter-btn" data-section="university">
+                                <i class="bi bi-building"></i> My University
+                            </button>
+                            <button class="list-group-item list-group-item-action filter-btn" data-section="student">
+                                <i class="bi bi-person-fill"></i> Students
+                            </button>
+                            <button class="list-group-item list-group-item-action filter-btn" data-section="faculty">
+                                <i class="bi bi-briefcase-fill"></i> Faculty
+                            </button>
+                            <button class="list-group-item list-group-item-action filter-btn" data-section="club">
+                                <i class="bi bi-people-fill"></i> Clubs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Feed -->
+        <div class="col-lg-8 col-md-9">
+            <!-- Welcome Card (when not logged in) -->
+            <div id="welcomeCard" class="card shadow-sm mb-4 welcome-card bg-primary text-white" style="background-color: #0C2B4E !important;">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-mortarboard-fill display-1"></i>
+                    <h2 class="mt-3 mb-3">Welcome to CampusConnect</h2>
+                    <p class="lead mb-4">Connect with students, faculty, and clubs across universities</p>
+                    <a href="/login" class="btn btn-light btn-lg text-primary" style="color: #0C2B4E !important;">Get Started</a>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="text-center py-5 d-none">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Loading posts...</p>
+            </div>
+
+            <!-- Blog Feed -->
+            <div id="blogFeed" class="row g-4">
+                <!-- Blog cards will be inserted here by JavaScript -->
+            </div>
+
+            <!-- No Posts Message -->
+            <div id="noPostsMessage" class="card shadow-sm d-none">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-inbox text-muted display-1"></i>
+                    <h5 class="mt-3 text-muted">No posts found</h5>
+                    <p class="text-muted">Be the first to share something!</p>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-4">
+                <button id="loadMoreBtn" class="btn btn-outline-primary d-none">
+                    Load More Posts
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Sidebar (Trending/Suggestions) -->
+        <div class="col-lg-2 d-none d-lg-block">
+            <div class="sticky-top">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold mb-3">
+                            <i class="bi bi-fire"></i> Quick Stats
+                        </h6>
+                        <div class="small text-muted">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Total Posts:</span>
+                                <strong id="totalPosts">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blog Detail Modal -->
+<div class="modal fade" id="blogModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="blogModalBody">
+                <!-- Content loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Post Modal -->
+<div class="modal fade" id="createPostModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-plus-circle"></i> Create New Post
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createPostForm">
+                    <div class="mb-3">
+                        <label for="postTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="postTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="postContent" class="form-label">Content</label>
+                        <textarea class="form-control" id="postContent" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="postSection" class="form-label">Section</label>
+                        <select class="form-select" id="postSection" required>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="club">Club</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="postImages" class="form-label">Images (optional)</label>
+                        <input type="file" class="form-control" id="postImages" multiple accept="image/*">
+                        <div id="imagePreview" class="mt-2 d-flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send"></i> Publish
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Post Modal -->
+<div class="modal fade" id="editPostModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-pencil"></i> Edit Post
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editPostForm">
+                    <input type="hidden" id="editPostId">
+                    <div class="mb-3">
+                        <label for="editPostTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="editPostTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPostContent" class="form-label">Content</label>
+                        <textarea class="form-control" id="editPostContent" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPostSection" class="form-label">Section</label>
+                        <select class="form-select" id="editPostSection" required>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="club">Club</option>
+                            <option value="global">Global</option>
+                        </select>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile FAB -->
+<button id="mobileFab" class="btn btn-primary rounded-circle position-fixed d-lg-none logged-in d-none" 
+        style="bottom: 20px; right: 20px; width: 60px; height: 60px; z-index: 1000;">
+    <i class="bi bi-plus-lg fs-4"></i>
+</button>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/feed.js"></script>
+{% endblock %}
